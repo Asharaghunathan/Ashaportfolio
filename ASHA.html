@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asha R | Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+/* ---------- RESET ---------- */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+body{
+  background:#f9fafb;
+  color:#111;
+  transition:0.4s;
+}
+a{ text-decoration:none; color:inherit; }
+
+#darkToggle{
+  cursor:pointer;
+  font-size:18px;
+  background:none;
+  border:none;
+}
+
+
+/* ---------- NAVBAR ---------- */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 70px;
+  background:#fff;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+nav ul{
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+.hire{
+  background:#000;
+  color:#fff;
+  padding:8px 15px;
+  border:none;
+}
+
+
+/* ---------- HERO ---------- */
+.hero{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding:120px 70px;
+
+}
+.you{
+  font-size:13px;
+  letter-spacing:1px;
+  color:#000000;
+}
+.hero h1{
+  font-size:48px;
+  margin:15px 0;
+}
+#typing-text{
+  color:#38bdf8;
+  white-space: nowrap;
+  
+}
+.typing-wrapper {
+  display: inline-block;
+  
+}
+ 
+.hero p{
+  max-width:600px;
+  margin-bottom:25px;
+   
+}
+.btn{
+  padding:12px 22px;
+  margin-right:10px;
+  display:inline-block;
+
+}
+.primary{ background:#000; color:#fff; }
+.secondary{ border:1px solid #000; }
+
+.hero-left{
+  width: 65%;
+  position: sticky;
+}
+
+.hero-right{
+  width: 35%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+
+/* ---------- SECTIONS ---------- */
+section{ padding:90px 70px; }
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.7s;
+  
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+.asha {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+.profile-img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 4px solid #38bdf8;
+  margin-bottom: 20px;
+  transition: transform 0.4s;
+  position:sticky;
+}
+
+.profile-img:hover {
+  transform: scale(1.1);
+}
+
+.hero span {
+  color: #38bdf8;
+}
+
+
+/* ---------- ABOUT ---------- */
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+.skill{
+  margin-bottom:15px;
+}
+.bar{
+  height:6px;
+  background:#ddd;
+  margin-top:6px;
+}
+.bar div{
+  height:6px;
+  background:#000;
+}
+h4{
+  color: #38bdf8;
+}
+
+/* ---------- PROJECTS ---------- */
+.projects h2{ margin-bottom:40px; }
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+.project-card{
+  background:#fff;
+  padding:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.project-card:hover{
+  transform:translateY(-10px);
+}
+
+/* ---------- CERTIFICATIONS ---------- */
+.cert-grid{
+  display:flex;
+  gap:20px;
+}
+.cert{
+  background:#fff;
+  padding:20px;
+  flex:1;
+}
+
+h5{
+color: #38bdf8;
+}
+
+/* ---------- CONTACT ---------- */
+.contact{
+  text-align:center;
+}
+
+
+/* ---------- FOOTER ---------- */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#fff;
+}
+
+/* ---------- MODAL ---------- */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+}
+.modal-content{
+  background:#fff;
+  padding:30px;
+  max-width:500px;
+  margin:10% auto;
+  position:relative;
+}
+#close{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* ---------- DARK MODE ---------- */
+.dark{
+  background:#0f172a;
+  color:#f8fafc;
+}
+.dark nav,
+.dark footer,
+.dark .project-card,
+.dark .cert,
+.dark .modal-content{
+  background:#1e293b;
+}
+.dark .bar div{ background:#38bdf8; }
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:768px){
+  nav{ flex-direction:column; gap:15px; }
+  .hero h1{ font-size:32px; }
+  .about{ grid-template-columns:1fr; }
+  .project-grid{ grid-template-columns:1fr; }
+  .cert-grid{ flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h2>ASHA R</h2>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a button class="hire" href="#contact">Hire Me</button></a></li>
+    <li><button id="darkToggle">🌙</button></li>
+  </ul>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <h4 class="you">WEB DEVELOPER & UI/UX DESIGNER</h4>
+    <h1>
+      Building Secure & Interactive <br>
+      <span class="typing-wrapper"></span>
+      <span id="typing-text"></span>
+    </h1>
+
+    <p>
+      IT undergraduate specializing in Web Development and UI/UX Design
+      with expertise in Python, Django, and modern web technologies.
+    </p>
+
+    <a class="btn primary" href="#projects">View My Work ↓</a>
+    <a class="btn secondary" href="#contact">Get In Touch</a><br><br>
+
+    <a class="fa-brands fa-github"
+       href="https://github.com/AshaRaghunathan20"></a>
+    <a class="fa-brands fa-linkedin"
+       href="https://www.linkedin.com/in/asha-raghunathan-093999269"></a>
+  </div>
+
+  <!-- IMAGE ON RIGHT -->
+  <div class="hero-right">
+    <img src="Asha1.jpg" alt="Asha R" class="profile-img">
+  </div>
+</section>
+
+
+
+<!-- ABOUT -->
+<section id="about" class="about reveal">
+  <div>
+    <h1>Web Developer & UI/UX Designer</h1><br>
+    <p>
+I'm an IT undergraduate at Akshaya College of Arts and Science with a strong passion for building functional, secure, and user-friendly web applications. <br><br>
+
+My technical toolkit includes Python, Django, JavaScript, and SQL, combined with a keen eye for UI/UX design. I enjoy creating solutions that are both technically sound and visually appealing. <br><br>
+
+Through my internship at APEX I SYS and various academic projects, I've developed real-world experience in full stack development, from database design to interactive frontends.
+    </p>
+  </div>
+
+
+  <div>
+    <h2>Skill</h2><br>
+    <div class="skill">HTML & CSS
+      <div class="bar"><div style="width:90%"></div></div>
+    </div>
+    <div class="skill">JavaScript
+      <div class="bar"><div style="width:50%"></div></div>
+    </div>
+    <div class="skill">Django Framework
+      <div class="bar"><div style="width:45%"></div></div>
+    </div>
+    <div class="skill">SQL & Database
+      <div class="bar"><div style="width:60%"></div></div>
+    </div>
+    <div class="skill">UI &UX Design
+      <div class="bar"><div style="width:90%"></div></div>
+    </div>
+  </div>
+
+  <div>
+    <h2>Experience</h2>
+     <h3>Website development Intern</h3>
+     <h4>APEX I SYS  ()</h4>
+     <p>Completed 2.5-month intensive internship in Web            
+      Development.  Gained hands-on experience with frontend 
+      and backend technologies, working under operations team  
+      guidance on web-based projects.</p>
+  </div>
+     
+   <div>
+    <h2>Tools & Technology</h2>
+    <p>o Visual Studio Code</p>
+     <p>o Figma</p>
+      <p>o Adobe Xd</p>
+       <p>o Adobe express</p>
+        <p>o GitHub</p>
+         <p>o MySQL</p>
+    </div>       
+    <div>
+    <h2>Education</h2>
+     <h3> Bachelor of Science (Information Technology) </h3>
+     <h4> Akshaya College of Arts and Science()</h4>
+     <p>   GPA: 8.70·Coimbatore, Tamilnadu.</p><br>
+     <h3>    Higher Secondary (Microbiology)   </h3>
+     <h4>  Sri Vishalakshi Girls Higher Secondary School</h4>
+     <p>    85%·Tamilnadu, India</p>
+  </div>
+  </section>
+
+ 
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects reveal">
+  <h1>Projects That Matter</h1><br>
+    <p>A Selection of work spaning mobile apps,Web platform and design <br>
+     Each product tell a story of solving realUser  problems</p><br>
+  <div class="project-grid">
+    <div class="project-card">
+      
+      <img src="https://img.freepik.com/free-photo/standard-quality-control-concept-m_23-2150041859.jpg?semt=ais_hybrid&w=740&q=80" alt="image" width="500" height="300"><br>
+      <h3>Online Voting System</h3><br>
+      <h4>Fullstack Development(2025)</h4><br>
+      <p>Designed and developed a secure online voting system  to  replace  manual  voting  in  college elections.  Features  student  authentication  via 
+ID card verification, secure data storage, and 
+admin-only access controls..</p><br><br>
+<p>Html,  CSS  ,JavaScript ,Django ,SQL ,Authentication</Html></p>
+    </div>
+    <div class="project-card">
+      
+      <img src="https://img.freepik.com/free-photo/html-css-collage-concept-with-person_23-2150062008.jpg?semt=ais_hybrid&w=740&q=80" alt="image2" width="500" height="300"><br>
+      <h3>Company Website</h3><br>
+      <h4>Frontend Development(2024)</h4><br>
+      <p>Developed a professional multi-page company website during internship at APEX I SYS. Features responsive navigation, clean layout design, and SEO-friendly structure with semantic HTML.
+.</p><br><br>
+<p>Html,  CSS  ,JavaScript ,Django ,Responsive Design</p>
+    </div><br>
+    <div class="project-card">
+      <img src="https://img.freepik.com/premium-vector/mp3-device-fitness-sport-gym_24877-11152.jpg?semt=ais_hybrid&w=740&q=80" alt="image3" width="500" height="300"><br>
+      <h3>Interactive Audio Player</h3><br>
+       <h4>App Development(2025)</h4><br>
+      <p>Designed and developed a secure online voting system to replace manual voting in college elections. Features student authentication via ID card verification, secure data storage, and admin-only access controls.</p><br><br>
+      <p>Html,  CSS  ,JavaScript ,DOM Manipulation</p>
+    </div>
+
+    <div class="project-card">
+      <img src="https://img.freepik.com/free-photo/people-taking-photos-food_23-2149303524.jpg?semt=ais_hybrid&w=740&q=80" alt="image3" width="500" height="300"><br>
+      <h3>Food Odering App</h3><br>
+       <h4>UI & UX Design(2025)</h4><br>
+      <p>Created a visually appealing Food App design using AdobeXD.
+         The app focuses on easy navigation and a smooth user journey.
+         Designed multiple screens with a clean and modern interface.
+         Prototypes were built to showcase real-time user interactions.
+         This project reflects my passion for UI/UX and digital product design..</p><br><br>
+      <p>Adobexd,Protyping</p>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certifications reveal">
+  <h1>Continues Learning</h1><br>
+  <p>Professional certifications and courses that strengthen 
+my technical foundation.</p><br>
+
+  <div class="cert-grid">
+    <div class="cert"><h3>Python Full stack</h3><br>
+      <h5>YOGIN TECHNOLOGY  ·    Dec2024</h5><br>
+          <p>Comprehensive training in frontend (HTML, CSS, JavaScript), backend (Python, Django), and database management (SQL) with hands-on project development.</p>
+    </div>
+    <div class="cert"><h3>Cloud Computing</h3><br>
+      <h5>NPTEL ·    jul2024</h5><br>
+      <p>Acquired knowledge of cloud architecture, deployment models, virtualization, and cloud service models (IaaS, PaaS, SaaS).</p>
+
+    </div>
+    <div class="cert"><h3>Introduction to Java </h3><br>
+      <h5>GREAT LEARNING    ·    Aug2023</h5><br>
+      <p>Foundational knowledge of Java programming, covering syntax, object-oriented concepts, and basic application development.</p>
+    </div>
+    <div class="cert"><h3>UI & UX Design</h3><br>
+      <h5>NOVI TECH ·    jan2026</h5><br>
+      <p>Completed UI/UX Design course from Novitech Institute, with hands-on experience in user research, wireframing, and interactive prototypes.</p>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact reveal">
+  <h1>Let's build something great together</h1><br>
+  <p id="prop">Open to full-time and freelance opportunities</p><br>
+  <a class="btn primary" href="mailto:example@gmail.com">Send Me an Email</a><br><br>
+  <a i class="fa-brands fa-github" href="https://github.com/AshaRaghunathan20/asha_3593FB85EED2DF39FEF46B4A585DEB79"></i></a>
+  <a i class="fa-brands fa-linkedin" href="https://www.linkedin.com/in/asha-raghunathan-093999269?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"></i></a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Asha R. All rights reserved.
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span id="close">&times;</span>
+    <h2 id="modal-title"></h2>
+    <p id="modal-desc"></p>
+  </div>
+</div>
+
+<script>
+/* ---------- TYPING ---------- */
+const words=["Web Solutions","UI/UX Design","Modern Websites"];
+let i=0,j=0,del=false;
+function type(){
+  let word=words[i];
+  document.getElementById("typing-text").textContent=
+    del?word.substring(0,--j):word.substring(0,++j);
+  if(!del && j===word.length) setTimeout(()=>del=true,1200);
+  if(del && j===0){ del=false; i=(i+1)%words.length; }
+  setTimeout(type,del?60:100);
+}
+type();
+
+/* ---------- SCROLL ---------- */
+const reveal=document.querySelectorAll(".reveal");
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("active"); });
+},{threshold:0.2});
+reveal.forEach(r=>obs.observe(r));
+
+/* ---------- DARK MODE ---------- */
+document.getElementById("darkToggle").onclick=()=>{
+  document.body.classList.toggle("dark");
+};
+
+/* ---------- MODAL ---------- */
+const modal=document.getElementById("modal");
+const title=document.getElementById("modal-title");
+const desc=document.getElementById("modal-desc");
+
+document.querySelectorAll(".project-card").forEach(card=>{
+  card.onclick=()=>{
+    title.textContent=card.querySelector("h3").textContent;
+    desc.textContent=card.querySelector("p").textContent;
+    modal.style.display="block";
+  };
+});
+document.getElementById("close").onclick=()=>modal.style.display="none";
+</script>
+
+</body>
+</html>
